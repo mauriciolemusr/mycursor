@@ -47,21 +47,22 @@ namespace MyCursor
             status.MaximumSize = new Size(380, 0);
             status.ForeColor = Color.DimGray;
             status.Margin = new Padding(0, 6, 0, 8);
-            status.Text = "Click the button, then switch to your game or app. Its window is read after 5 seconds.";
+            status.Text = "Click the button, then switch to your game or app. Its window name is read after 5 seconds.";
             t.Controls.Add(status, 0, 1);
             t.SetColumnSpan(status, 2);
 
-            nameBox = MakeRow(t, 2, "Name");
-            titleBox = MakeRow(t, 3, "Window title contains");
-            classBox = MakeRow(t, 4, "Window class (optional)");
+            nameBox = MakeRow(t, 2, "Label (any name you like)");
+            titleBox = MakeRow(t, 3, "Window name");
+            classBox = MakeRow(t, 4, "Window class (advanced, optional)");
 
             Label note = new Label();
             note.AutoSize = true;
             note.MaximumSize = new Size(380, 0);
             note.ForeColor = Color.DimGray;
             note.Margin = new Padding(0, 6, 0, 0);
-            note.Text = "The title needs at least 3 letters. Shorten it if the game adds text that changes, such as a server name. " +
-                        "Many games share a window class, so the title is what tells them apart.";
+            note.Text = "The window name is the text in the top bar of the window, for example \"Albion Online Client\". " +
+                        "The cursor shows when the window in front has this text in its name. Use at least 3 letters. " +
+                        "Shorten it if part of it changes, such as a server name. You can leave the class empty.";
             t.Controls.Add(note, 0, 5);
             t.SetColumnSpan(note, 2);
 
@@ -150,7 +151,7 @@ namespace MyCursor
         {
             GameEntry g = new GameEntry(nameBox.Text, classBox.Text, titleBox.Text);
             if (g.Name.Length == 0) { status.Text = "Type a name."; nameBox.Focus(); return; }
-            if (g.TitleContains.Length < 3) { status.Text = "The title needs at least 3 letters, so the cursor does not show in other apps."; titleBox.Focus(); return; }
+            if (g.TitleContains.Length < 3) { status.Text = "The window name needs at least 3 letters, so the cursor does not show in other apps."; titleBox.Focus(); return; }
             Result = g;
             DialogResult = DialogResult.OK;
             Close();

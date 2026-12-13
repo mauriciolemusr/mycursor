@@ -23,7 +23,7 @@ A small pointer is easy to lose in a busy game. MyCursor puts a big, colorful on
 ## Features
 
 - Add any game or app from a list. Albion Online is in the list by default.
-- Pick the window with one click. The tool fills in the title for you.
+- Pick the window with one click. The tool fills in the window name for you.
 - Ring, dot, crosshair, or a custom PNG
 - Size from 8 to 400 px, thickness, ring fill, opacity, outline
 - Any color: nine presets, a color picker, or a hex code
@@ -55,12 +55,17 @@ Right-click the tray icon, choose **Settings**, and open the **Games and apps** 
 
 1. Click **Add...**
 2. Click **Pick the window (5 seconds)**.
-3. Switch to your game or app before the count ends. The tool reads its window title and class and fills them in.
-4. Type a name. Shorten the title if part of it changes (for example a server name). Click **OK**.
+3. Switch to your game or app before the count ends. The tool reads the name of the window that is in front and fills it in.
+4. Type a label (any name you like, it is only for your list). Click **OK**.
 
 Untick an entry to pause it. The cursor never shows in a window that is not in the list.
 
-**What is "Window title contains"?** It is the text in the top bar of the window. The cursor shows when the window in front has that text in its title. The title needs at least 3 letters, so one entry cannot match every window.
+**What is the window name?** It is the text in the top bar of the window, for example `Albion Online Client`. The cursor shows when the window in front has this text in its name.
+
+- Use at least 3 letters, so one entry cannot match every window.
+- If part of the name changes (a server name, a file name), keep only the fixed part. For example, use `Albion Online`, not the full title.
+- You can type the name by hand instead of using "Pick the window".
+- **Window class** is optional. Leave it empty unless two apps share the same name.
 
 ## Customize
 
@@ -97,7 +102,7 @@ The pictures in this README use a drawn mock scene. They contain no game footage
 
 Every 8 ms, while a game or app from your list is in front, the program reads the pointer position and moves its own small window there. That is all.
 
-To know which window is in front, it reads the **class and title of the foreground window**. It reads window text only. It never looks up which process owns the window.
+To know which window is in front, it reads the **name (title) and class of the foreground window**. It reads window text only. It never looks up which process owns the window.
 
 It does **not**:
 
@@ -132,8 +137,8 @@ Everything stays on your computer.
 | Problem | Fix |
 | --- | --- |
 | The cursor does not show in my game | Run the game in borderless or windowed mode. Check that the game is in the list and ticked. Check that **Show my cursor automatically** is on. |
-| The cursor shows in the wrong window | The title is too short. Select the entry, click **Edit**, and use more of the title. |
-| The cursor stops matching after a game update or a server change | The title changed. Edit the entry and shorten it to the fixed part. |
+| The cursor shows in the wrong window | The window name is too short. Select the entry, click **Edit**, and use more of the name. |
+| The cursor stops matching after a game update or a server change | The window name changed. Edit the entry and keep only the fixed part. |
 | I cannot find the tray icon | Click the **^** near the clock. Start the app again to see a message that it is running. |
 | "MyCursor is already running" | Only one copy runs at a time. Use the tray icon. |
 | Windows blocks the file | Click **More info**, then **Run anyway**. |

@@ -406,7 +406,7 @@ namespace MyCursor
             gamesHint.ForeColor = Color.DimGray;
             gamesHint.Margin = new Padding(0, 8, 0, 0);
             gamesHint.Text = "To add a game or app: click \"Add...\", click \"Pick the window\", then switch to the game or app. " +
-                             "The tool reads the window title and class. It never opens the game.";
+                             "The tool reads the window name. It never opens the game.";
             t.Controls.Add(gamesHint, 0, 3);
             t.SetColumnSpan(gamesHint, 2);
             return t;
@@ -432,7 +432,7 @@ namespace MyCursor
 
         string Describe(GameEntry g)
         {
-            string detail = g.TitleContains.Length > 0 ? "Title contains: " + g.TitleContains : "";
+            string detail = g.TitleContains.Length > 0 ? "Window name: " + g.TitleContains : "";
             if (g.WindowClass.Length > 0) detail += (detail.Length > 0 ? "    " : "") + "Window class: " + g.WindowClass;
             return detail;
         }
